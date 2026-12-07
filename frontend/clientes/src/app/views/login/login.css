@@ -1,0 +1,17 @@
+.login-contenedor {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Foco bien visible para quien navega con teclado */
+:host ::ng-deep .form-control:focus-visible,
+:host ::ng-deep .btn:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 2px;
+}

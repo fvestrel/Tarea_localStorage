@@ -1,0 +1,14 @@
+<div class="container mt-4">
+    <h1>
+        esta es la pagina principal del admin
+    </h1>
+
+    <nav class="nav nav-pills mb-3">
+        <a class="nav-link" routerLink="pacientes" routerLinkActive="active">Pacientes</a>
+        <a class="nav-link" routerLink="citas" routerLinkActive="active">Citas</a>
+        <a class="nav-link" routerLink="reportes" routerLinkActive="active">Reportes</a>
+    </nav>
+
+    <!-- Aqui se dibuja la "sala" hija: Pacientes, Citas o Reportes -->
+    <router-outlet></router-outlet>
+</div>

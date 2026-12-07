@@ -1,0 +1,8 @@
+# Nunca servir archivos de configuracion/secretos ni el codigo interno
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 404 ^.*/backend/(src|sql)(/.*)?$
+
+Options -Indexes

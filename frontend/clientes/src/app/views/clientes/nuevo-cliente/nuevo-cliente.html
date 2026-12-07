@@ -1,0 +1,110 @@
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+            @if (id > 0) {
+                <i class="bi bi-pencil-square"></i>
+                Editar cliente
+            } @else {
+                <i class="bi bi-person-plus-fill"></i>
+                Nuevo cliente
+            }
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <form [formGroup]="frmClientes" novalidate (submit)="grabar()">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre"
+                    formControlName="nombre"
+                    [class.is-invalid]="frmClientes.get('nombre')?.invalid && 
+                    frmClientes.get('nombre')?.touched"
+                        placeholder="Ingrese el nombre" required>
+
+                  @if(frmClientes.get('nombre')?.touched){
+                    @if(frmClientes.get('nombre')?.hasError('required')){
+                        <div class="invalid-feedback">
+                            El nombre es requerido
+                        </div>
+                    }
+                  } 
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="apellido" class="form-label">Apellido</label>
+                    <input type="text" class="form-control" id="apellido"
+                       formControlName="apellido"
+                    [class.is-invalid]="frmClientes.get('apellido')?.invalid && 
+                    frmClientes.get('apellido')?.touched"
+                        placeholder="Ingrese el apellido" required>
+
+                  @if(frmClientes.get('apellido')?.touched){
+                    @if(frmClientes.get('apellido')?.hasError('required')){
+                        <div class="invalid-feedback">
+                            El apellido es requerido
+                        </div>
+                    }
+                  } 
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo"
+                       formControlName="correo"
+                    [class.is-invalid]="frmClientes.get('correo')?.invalid && 
+                    frmClientes.get('correo')?.touched"
+                        placeholder="Ingrese el correo" required>
+
+                  @if(frmClientes.get('correo')?.touched){
+                    @if(frmClientes.get('correo')?.hasError('required')){
+                        <div class="invalid-feedback">
+                            El correo es requerido
+                        </div>
+                    }
+                    @if(frmClientes.get('correo')?.hasError('email')){
+                        <div class="invalid-feedback">
+                            El correo no tiene un formato valido
+                        </div>
+                    }
+                  } 
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="tel" class="form-control" id="telefono"
+                        formControlName="telefono"
+                    [class.is-invalid]="frmClientes.get('telefono')?.invalid && 
+                    frmClientes.get('telefono')?.touched"
+                        placeholder="Ingrese el telefono" required>
+
+                  @if(frmClientes.get('telefono')?.touched){
+                    @if(frmClientes.get('telefono')?.hasError('required')){
+                        <div class="invalid-feedback">
+                            El telefono es requerido
+                        </div>
+                    }
+                  } 
+                </div>
+                <div class="col-md-6 mb-3 form-check ms-2">
+                    <input type="checkbox" class="form-check-input" id="estado"
+                        formControlName="estado">
+
+                    <label for="estado" class="form-check-label">Activo</label>
+                </div>
+            </div>
+
+             <button type="submit" class="btn btn-primary" [disabled]="!frmClientes.valid">
+                    <i class="bi bi-floppy"></i> Guardar cliente
+            </button>
+
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-secondary" routerLink="/">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </button>
+
+               
+            </div>
+        </form>
+    </div>
+</div>

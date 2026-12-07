@@ -1,0 +1,81 @@
+<main class="login-contenedor">
+    <div class="card shadow-sm login-card">
+        <div class="card-header bg-primary text-white">
+            <h1 class="h5 mb-0"><i class="bi bi-shield-lock" aria-hidden="true"></i> Iniciar sesion</h1>
+        </div>
+
+        <div class="card-body">
+            <!-- Avisos informativos (sesion expirada, logout, etc.) -->
+            @if (aviso()) {
+                <div class="alert alert-info py-2" role="status">{{ aviso() }}</div>
+            }
+
+            <!-- Errores del servidor: role=alert los anuncia el lector de pantalla -->
+            <div aria-live="assertive">
+                @if (mensajeError()) {
+                    <div class="alert alert-danger py-2" role="alert" id="error-login">
+                        {{ mensajeError() }}
+                        @if (intentosRestantes() !== null && !bloqueado()) {
+                            <br><small>Le quedan {{ intentosRestantes() }} intento(s) antes de bloquear la cuenta.</small>
+                        }
+                        @if (bloqueado()) {
+                            <br><small>Podra intentarlo en {{ segundosBloqueo() }} segundo(s).</small>
+                        }
+                    </div>
+                }
+            </div>
+
+            <form [formGroup]="frmLogin" (ngSubmit)="ingresar()" novalidate
+                  [attr.aria-describedby]="mensajeError() ? 'error-login' : null">
+                <div class="mb-3">
+                    <label for="usuario" class="form-label">Usuario</label>
+                    <input #campoUsuario type="text" id="usuario" class="form-control"
+                           formControlName="usuario" autocomplete="username" autocapitalize="none"
+                           spellcheck="false" required maxlength="50"
+                           [class.is-invalid]="invalido('usuario')"
+                           [attr.aria-invalid]="invalido('usuario')"
+                           aria-describedby="usuario-error">
+                    <div id="usuario-error" class="invalid-feedback">
+                        @if (frmLogin.controls.usuario.hasError('required')) { El usuario es requerido. }
+                        @else if (frmLogin.controls.usuario.hasError('minlength')) { Minimo 3 caracteres. }
+                        @else if (frmLogin.controls.usuario.hasError('pattern')) { Solo letras, numeros, punto, guion y guion bajo. }
+                        @else if (frmLogin.controls.usuario.hasError('servidor')) { {{ frmLogin.controls.usuario.getError('servidor') }} }
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contrasena</label>
+                    <div class="input-group has-validation">
+                        <input #campoPassword [type]="verPassword() ? 'text' : 'password'" id="password"
+                               class="form-control" formControlName="password"
+                               autocomplete="current-password" required maxlength="128"
+                               [class.is-invalid]="invalido('password')"
+                               [attr.aria-invalid]="invalido('password')"
+                               aria-describedby="password-error">
+                        <button type="button" class="btn btn-outline-secondary"
+                                (click)="verPassword.set(!verPassword())"
+                                [attr.aria-pressed]="verPassword()"
+                                [attr.aria-label]="verPassword() ? 'Ocultar contrasena' : 'Mostrar contrasena'">
+                            <i class="bi" [class.bi-eye]="!verPassword()" [class.bi-eye-slash]="verPassword()" aria-hidden="true"></i>
+                        </button>
+                        <div id="password-error" class="invalid-feedback">
+                            @if (frmLogin.controls.password.hasError('required')) { La contrasena es requerida. }
+                            @else if (frmLogin.controls.password.hasError('servidor')) { {{ frmLogin.controls.password.getError('servidor') }} }
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100"
+                        [disabled]="frmLogin.invalid || enviando() || bloqueado()"
+                        [attr.aria-busy]="enviando()">
+                    @if (enviando()) {
+                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                        Verificando...
+                    } @else {
+                        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Ingresar
+                    }
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
